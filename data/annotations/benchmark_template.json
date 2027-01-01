@@ -1,0 +1,28 @@
+[
+  {
+    "pair_id": "PAIR_0001",
+    "speaker_match": "same_speaker",
+    "claim_a": "No additional funding was allocated to the infrastructure project in the current funding period.",
+    "claim_b": "The government allocated 50 million to the infrastructure project in the current funding period.",
+    "topic_and_entity": "infrastructure project funding",
+    "time_a": {
+      "session_id": "SESSION_01",
+      "date": "2025-02-10",
+      "start_seconds": 1090.0,
+      "end_seconds": 1104.0
+    },
+    "time_b": {
+      "session_id": "SESSION_02",
+      "date": "2025-02-18",
+      "start_seconds": 412.5,
+      "end_seconds": 428.0
+    },
+    "relation_label": "CONTRADICTION",
+    "annotator_rationale": "Same project, same funding period, opposite polarity with no stated revision or new condition.",
+    "evidence_refs": {
+      "span_a": "The government has not allocated...",
+      "span_b": "We allocated 50 million in this period..."
+    },
+    "adjudication": "CONTRADICTION"
+  }
+]
