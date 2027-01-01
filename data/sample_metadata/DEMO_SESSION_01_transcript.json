@@ -1,0 +1,57 @@
+{
+  "session_id": "DEMO_SESSION_01",
+  "segments": [
+    {
+      "segment_id": "DEMO_SESSION_01_SEG_00001",
+      "session_id": "DEMO_SESSION_01",
+      "start_seconds": 12.0,
+      "end_seconds": 20.0,
+      "text": "No additional funding was allocated to the rail project in FY 2025-26.",
+      "avg_logprob": null,
+      "language": "en",
+      "anonymous_speaker_id": "SPEAKER_00",
+      "speaker_id": "SPEAKER_00",
+      "speaker_name": "MP Demo Speaker",
+      "identity_status": "verified",
+      "identity_confidence": 0.95
+    },
+    {
+      "segment_id": "DEMO_SESSION_01_SEG_00002",
+      "session_id": "DEMO_SESSION_01",
+      "start_seconds": 145.0,
+      "end_seconds": 154.0,
+      "text": "Following the updated Treasury review, we revised our position and allocated £50 million to the rail project for FY 2025-26.",
+      "avg_logprob": null,
+      "language": "en",
+      "anonymous_speaker_id": "SPEAKER_00",
+      "speaker_id": "SPEAKER_00",
+      "speaker_name": "MP Demo Speaker",
+      "identity_status": "verified",
+      "identity_confidence": 0.95
+    },
+    {
+      "segment_id": "DEMO_SESSION_01_SEG_00003",
+      "session_id": "DEMO_SESSION_01",
+      "start_seconds": 310.0,
+      "end_seconds": 319.0,
+      "text": "The government allocated £50 million to the rail project in FY 2025-26.",
+      "avg_logprob": null,
+      "language": "en",
+      "anonymous_speaker_id": "SPEAKER_00",
+      "speaker_id": "SPEAKER_00",
+      "speaker_name": "MP Demo Speaker",
+      "identity_status": "verified",
+      "identity_confidence": 0.95
+    }
+  ],
+  "speakers": [
+    {
+      "anonymous_speaker_id": "SPEAKER_00",
+      "speaker_id": "SPEAKER_00",
+      "speaker_name": "MP Demo Speaker",
+      "identity_status": "verified",
+      "identity_confidence": 0.95,
+      "source": "session_metadata"
+    }
+  ]
+}

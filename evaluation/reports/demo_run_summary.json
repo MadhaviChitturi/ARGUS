@@ -1,0 +1,204 @@
+{
+  "session_id": "DEMO_SESSION_01",
+  "speaker_count": 1,
+  "timeline_claims": [
+    {
+      "claim_id": "DEMO_SESSION_01_C_00001",
+      "speaker_id": "SPEAKER_00",
+      "session_id": "DEMO_SESSION_01",
+      "start_seconds": 12.0,
+      "end_seconds": 20.0,
+      "claim_text": "No additional funding was allocated to the rail project.",
+      "subject": "government",
+      "predicate": "allocated",
+      "object": "rail project",
+      "topic": "transport funding",
+      "polarity": "negative",
+      "quantity": null,
+      "time_reference": "FY 2025-26",
+      "conditions": [],
+      "modality": "asserted",
+      "source_span": "No additional funding was allocated to the rail project in FY 2025-26.",
+      "extraction_confidence": 0.93,
+      "normalized_context": {
+        "resolved_subject": "government",
+        "resolved_object": "rail project",
+        "resolved_entities": {},
+        "normalized_quantity": null,
+        "temporal_bucket": "present",
+        "normalized_time_reference": "FY2025-2026",
+        "polarity_normalized": "negative",
+        "modality_normalized": "asserted",
+        "conditions": []
+      }
+    },
+    {
+      "claim_id": "DEMO_SESSION_01_C_00002",
+      "speaker_id": "SPEAKER_00",
+      "session_id": "DEMO_SESSION_01",
+      "start_seconds": 145.0,
+      "end_seconds": 154.0,
+      "claim_text": "We revised our position and allocated \u00a350 million to the rail project.",
+      "subject": "government",
+      "predicate": "allocated",
+      "object": "rail project",
+      "topic": "transport funding",
+      "polarity": "positive",
+      "quantity": "\u00a350 million",
+      "time_reference": "FY 2025-26",
+      "conditions": [
+        "Following the updated Treasury review"
+      ],
+      "modality": "asserted",
+      "source_span": "we revised our position and allocated \u00a350 million to the rail project for FY 2025-26.",
+      "extraction_confidence": 0.91,
+      "normalized_context": {
+        "resolved_subject": "government",
+        "resolved_object": "rail project",
+        "resolved_entities": {},
+        "normalized_quantity": {
+          "raw": "\u00a350 million",
+          "value": 50000000.0,
+          "unit": "million",
+          "currency": "GBP"
+        },
+        "temporal_bucket": "present",
+        "normalized_time_reference": "FY2025-2026",
+        "polarity_normalized": "positive",
+        "modality_normalized": "asserted",
+        "conditions": [
+          "Following the updated Treasury review"
+        ]
+      }
+    },
+    {
+      "claim_id": "DEMO_SESSION_01_C_00003",
+      "speaker_id": "SPEAKER_00",
+      "session_id": "DEMO_SESSION_01",
+      "start_seconds": 310.0,
+      "end_seconds": 319.0,
+      "claim_text": "The government allocated \u00a350 million to the rail project.",
+      "subject": "government",
+      "predicate": "allocated",
+      "object": "rail project",
+      "topic": "transport funding",
+      "polarity": "positive",
+      "quantity": "\u00a350 million",
+      "time_reference": "FY 2025-26",
+      "conditions": [],
+      "modality": "asserted",
+      "source_span": "The government allocated \u00a350 million to the rail project in FY 2025-26.",
+      "extraction_confidence": 0.94,
+      "normalized_context": {
+        "resolved_subject": "government",
+        "resolved_object": "rail project",
+        "resolved_entities": {},
+        "normalized_quantity": {
+          "raw": "\u00a350 million",
+          "value": 50000000.0,
+          "unit": "million",
+          "currency": "GBP"
+        },
+        "temporal_bucket": "present",
+        "normalized_time_reference": "FY2025-2026",
+        "polarity_normalized": "positive",
+        "modality_normalized": "asserted",
+        "conditions": []
+      }
+    }
+  ],
+  "findings": [
+    {
+      "pair": [
+        "DEMO_SESSION_01_C_00001",
+        "DEMO_SESSION_01_C_00003"
+      ],
+      "label": "CONTRADICTION",
+      "display_label": "Potential Contradiction",
+      "rationale": "Same speaker, same project, same FY 2025-26 window, opposite polarity without stated revision."
+    },
+    {
+      "pair": [
+        "DEMO_SESSION_01_C_00001",
+        "DEMO_SESSION_01_C_00002"
+      ],
+      "label": "REVISION",
+      "display_label": "Revision / Position Change",
+      "rationale": "Speaker explicitly cites an updated Treasury review and states a revised position."
+    }
+  ],
+  "evaluation_preview": {
+    "total_examples": 2,
+    "accuracy": 1.0,
+    "macro_f1": 0.4,
+    "per_class": {
+      "CONTRADICTION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "REVISION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "CONSISTENT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "CLARIFICATION": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "INSUFFICIENT_CONTEXT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      }
+    },
+    "confusion_matrix": {
+      "CONTRADICTION": {
+        "CONTRADICTION": 1,
+        "REVISION": 0,
+        "CONSISTENT": 0,
+        "CLARIFICATION": 0,
+        "INSUFFICIENT_CONTEXT": 0
+      },
+      "REVISION": {
+        "CONTRADICTION": 0,
+        "REVISION": 1,
+        "CONSISTENT": 0,
+        "CLARIFICATION": 0,
+        "INSUFFICIENT_CONTEXT": 0
+      },
+      "CONSISTENT": {
+        "CONTRADICTION": 0,
+        "REVISION": 0,
+        "CONSISTENT": 0,
+        "CLARIFICATION": 0,
+        "INSUFFICIENT_CONTEXT": 0
+      },
+      "CLARIFICATION": {
+        "CONTRADICTION": 0,
+        "REVISION": 0,
+        "CONSISTENT": 0,
+        "CLARIFICATION": 0,
+        "INSUFFICIENT_CONTEXT": 0
+      },
+      "INSUFFICIENT_CONTEXT": {
+        "CONTRADICTION": 0,
+        "REVISION": 0,
+        "CONSISTENT": 0,
+        "CLARIFICATION": 0,
+        "INSUFFICIENT_CONTEXT": 0
+      }
+    }
+  }
+}
