@@ -7,7 +7,6 @@ import os
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-import faiss
 import numpy as np
 from pydantic import BaseModel, Field
 
@@ -47,6 +46,12 @@ def _l2_normalize(vectors: np.ndarray) -> np.ndarray:
     return arr / norms
 
 
+def _get_faiss() -> Any:
+    import faiss
+
+    return faiss
+
+
 def _load_sentence_transformer(model_name: str) -> Any:
     from sentence_transformers import SentenceTransformer
 
@@ -68,8 +73,8 @@ class ClaimVectorStore:
         self._embed_fn = embed_fn
         self._model: Any = None
         self.dimension = dimension
-        self.index: Optional[faiss.IndexFlatIP] = (
-            faiss.IndexFlatIP(dimension) if dimension is not None else None
+        self.index: Any = (
+            _get_faiss().IndexFlatIP(dimension) if dimension is not None else None
         )
         self.id_list: list[str] = []
         self.metadata_by_id: dict[str, dict[str, Any]] = {}
@@ -93,7 +98,7 @@ class ClaimVectorStore:
 
         if self.index is None:
             self.dimension = int(vectors.shape[1])
-            self.index = faiss.IndexFlatIP(self.dimension)
+            self.index = _get_faiss().IndexFlatIP(self.dimension)
 
         self.index.add(vectors)
         for claim in claims:
@@ -162,7 +167,7 @@ class ClaimVectorStore:
             raise ValueError("Cannot save an empty ClaimVectorStore.")
         out_dir = Path(directory)
         out_dir.mkdir(parents=True, exist_ok=True)
-        faiss.write_index(self.index, str(out_dir / "index.faiss"))
+        _get_faiss().write_index(self.index, str(out_dir / "index.faiss"))
         payload = {
             "model_name": self.model_name,
             "dimension": self.dimension,
@@ -185,7 +190,7 @@ class ClaimVectorStore:
             embed_fn=embed_fn,
             dimension=payload.get("dimension"),
         )
-        store.index = faiss.read_index(str(in_dir / "index.faiss"))
+        store.index = _get_faiss().read_index(str(in_dir / "index.faiss"))
         store.id_list = payload["id_list"]
         store.metadata_by_id = payload["metadata_by_id"]
         return store

@@ -1,0 +1,43 @@
+{
+  "session_id": "S_TEST_01",
+  "segments": [
+    {
+      "segment_id": "S_TEST_01_SEG_00001",
+      "session_id": "S_TEST_01",
+      "start_seconds": 10.0,
+      "end_seconds": 15.0,
+      "text": "No funds were allocated.",
+      "avg_logprob": null,
+      "language": "en",
+      "anonymous_speaker_id": "SPEAKER_UNKNOWN",
+      "speaker_id": "SPEAKER_UNKNOWN",
+      "speaker_name": null,
+      "identity_status": "ambiguous",
+      "identity_confidence": 0.25
+    },
+    {
+      "segment_id": "S_TEST_01_SEG_00002",
+      "session_id": "S_TEST_01",
+      "start_seconds": 50.0,
+      "end_seconds": 55.0,
+      "text": "We allocated 50 million.",
+      "avg_logprob": null,
+      "language": "en",
+      "anonymous_speaker_id": "SPEAKER_UNKNOWN",
+      "speaker_id": "SPEAKER_UNKNOWN",
+      "speaker_name": null,
+      "identity_status": "ambiguous",
+      "identity_confidence": 0.25
+    }
+  ],
+  "speakers": [
+    {
+      "anonymous_speaker_id": "SPEAKER_UNKNOWN",
+      "speaker_id": "SPEAKER_UNKNOWN",
+      "speaker_name": null,
+      "identity_status": "ambiguous",
+      "identity_confidence": 0.25,
+      "source": "overlap_ambiguous"
+    }
+  ]
+}

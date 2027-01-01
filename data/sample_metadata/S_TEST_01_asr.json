@@ -1,0 +1,16 @@
+[
+  {
+    "start_seconds": 10.0,
+    "end_seconds": 15.0,
+    "text": "No funds were allocated.",
+    "avg_logprob": null,
+    "language": "en"
+  },
+  {
+    "start_seconds": 50.0,
+    "end_seconds": 55.0,
+    "text": "We allocated 50 million.",
+    "avg_logprob": null,
+    "language": "en"
+  }
+]
