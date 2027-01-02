@@ -166,3 +166,42 @@ def test_health_and_session_lifecycle(
     )
     assert rev_resp.status_code == 200
     assert rev_resp.json()["reviewer_status"] == "confirm"
+
+
+def test_evaluation_report_endpoint(
+    client: TestClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    report_path = tmp_path / "ablation_results.json"
+    bench_path = tmp_path / "benchmark_template.json"
+    bench_path.write_text(
+        json.dumps(
+            [
+                {
+                    "pair_id": "P1",
+                    "relation_label": "CONTRADICTION",
+                    "nli_only_pred": "CONSISTENT",
+                    "llm_only_pred": "CONTRADICTION",
+                    "hybrid_pred": "CONTRADICTION",
+                }
+            ]
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr("backend.app.api.routes.EVAL_REPORT_PATH", report_path)
+    monkeypatch.setattr("backend.app.api.routes.BENCHMARK_PATH", bench_path)
+
+    # First call computes from benchmark_template.json and caches to report_path
+    resp1 = client.get("/api/evaluation/report")
+    assert resp1.status_code == 200
+    body1 = resp1.json()
+    assert body1["source"] == "benchmark_template.json"
+    assert body1["benchmark_size"] == 1
+    assert body1["experiments"]["hybrid_nli_llm"]["accuracy"] == 1.0
+    assert report_path.exists()
+
+    # Second call reads directly from cached ablation_results.json
+    resp2 = client.get("/api/evaluation/report")
+    assert resp2.status_code == 200
+    body2 = resp2.json()
+    assert body2["source"] == "ablation_results.json"
+    assert body2["benchmark_size"] == 1

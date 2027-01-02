@@ -92,3 +92,17 @@ export interface GraphResponse {
     confidence?: number;
   }>;
 }
+
+export interface EvaluationExperimentMetrics {
+  total_examples: number;
+  accuracy: number;
+  macro_f1: number;
+  false_positive_contradictions_on_compatible?: number;
+  false_positive_pair_ids?: Array<string | number>;
+}
+
+export interface EvaluationReport {
+  source: string;
+  benchmark_size: number;
+  experiments: Record<string, EvaluationExperimentMetrics>;
+}

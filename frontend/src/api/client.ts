@@ -1,4 +1,4 @@
-import type { FindingEvidence, GraphResponse, SessionItem } from "../types";
+import type { EvaluationReport, FindingEvidence, GraphResponse, SessionItem } from "../types";
 
 const API_BASE = "/api";
 
@@ -59,4 +59,5 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ decision, reviewer_notes: reviewerNotes || null }),
     }),
+  getEvaluationReport: () => request<EvaluationReport>("/evaluation/report"),
 };

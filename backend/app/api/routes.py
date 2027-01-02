@@ -29,10 +29,13 @@ from backend.app.retrieval.vector_store import ClaimVectorStore
 from backend.app.speech.diarize import SpeakerTurn, diarize_audio
 from backend.app.speech.speaker_mapper import SessionTranscript, align_and_save_transcript
 from backend.app.speech.transcribe import TranscriptSegment, load_existing_transcript, transcribe_audio
+from evaluation.run_ablations import _hybrid_stub, _llm_only_stub, _nli_only_stub, run_ablation_suite
 
 router = APIRouter(prefix="/api", tags=["argus"])
 
 VECTOR_STORE_DIR = Path("data/manifests/faiss_store")
+EVAL_REPORT_PATH = Path("evaluation/reports/ablation_results.json")
+BENCHMARK_PATH = Path("data/annotations/benchmark_template.json")
 
 
 class CreateSessionRequest(BaseModel):
@@ -561,3 +564,29 @@ def review_finding(
         "reviewer_status": finding.reviewer_status,
         "reviewer_notes": req.reviewer_notes,
     }
+
+
+@router.get("/evaluation/report")
+def get_evaluation_report() -> dict[str, Any]:
+    """Return precomputed ablation results or compute live from the benchmark template."""
+    if EVAL_REPORT_PATH.exists():
+        data = json.loads(EVAL_REPORT_PATH.read_text(encoding="utf-8"))
+        return {"source": EVAL_REPORT_PATH.name, **data}
+
+    if BENCHMARK_PATH.exists():
+        pairs = json.loads(BENCHMARK_PATH.read_text(encoding="utf-8"))
+        report = run_ablation_suite(
+            benchmark_pairs=pairs,
+            predictors={
+                "nli_only": _nli_only_stub,
+                "llm_only": _llm_only_stub,
+                "hybrid_nli_llm": _hybrid_stub,
+            },
+            output_path=EVAL_REPORT_PATH,
+        )
+        return {"source": BENCHMARK_PATH.name, **report}
+
+    raise HTTPException(
+        status_code=404,
+        detail="Neither evaluation report nor benchmark template was found.",
+    )
